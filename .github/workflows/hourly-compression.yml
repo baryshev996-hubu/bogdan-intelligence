@@ -1,0 +1,17 @@
+name: hourly-compression-research
+on:
+  push:
+    branches: [research/hourly-compression-2024h2]
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy pandas
+      - run: python -u research/hourly_compression.py
