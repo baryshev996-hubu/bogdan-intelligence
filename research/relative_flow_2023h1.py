@@ -18,7 +18,12 @@ def fetch(task):
             checksum=u.urlopen(url+'.CHECKSUM',timeout=40).read().split()[0].decode()
             assert hashlib.sha256(raw).hexdigest()==checksum
             with zipfile.ZipFile(io.BytesIO(raw)) as z:
-                return task,pd.read_csv(z.open(z.namelist()[0]))
+                frame=pd.read_csv(z.open(z.namelist()[0]))
+                if k=='bar':
+                    assert frame.shape[1]==12, list(frame.columns)
+                    frame.columns=['open_time','open','high','low','close','volume','close_time','quote_volume','trades','taker_buy_base_asset_volume','taker_buy_quote_asset_volume','ignore']
+                    assert ((frame.taker_buy_base_asset_volume>=0)&(frame.taker_buy_base_asset_volume<=frame.volume+1e-8)).all()
+                return task,frame
         except Exception:
             if attempt==2: raise
 def simulate(s,b,f,btc):
