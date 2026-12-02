@@ -1,0 +1,17 @@
+name: relative-flow-2023h1
+on:
+  push:
+    branches: [research/relative-flow-2023h1]
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy pandas
+      - run: python -u research/relative_flow_2023h1.py
